@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ash und Law Sinclairs Notizbuch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#11141d);--panel:light-dark(#ffffff,#181c28);--ink:light-dark(#1b1d26,#e9e7e1);--mute:light-dark(#5d6170,#9ea3b4);--line:light-dark(#e3e1da,#2a2f3e);--accent:light-dark(#1f4e9c,#8fb2ff);--gry:#a4161a;--huf:#d9a400;--rav:#1f4e9c;--sly:#1a6b3c;--leh:#6b4c9a;--unb:#80838f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{padding:28px max(4vw,16px) 18px;max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:end;gap:8px 24px;justify-content:space-between}
+.top h1{font-size:clamp(28px,3.2vw,40px)}
+.top p{margin:6px 0 0;color:var(--mute)}
+.who{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.status{font-size:14px;color:var(--mute)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px) 48px;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+
+.form{position:sticky;top:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+@media(max-width:900px){.form{position:static}}
+.form h2{font-size:20px;margin-bottom:14px}
+.f{display:block;margin-bottom:12px}
+.f>span{display:block;font-size:14px;font-weight:700;margin-bottom:4px}
+.f small{font-weight:400;color:var(--mute)}
+input[type=text],input[type=search],input[type=email],input[type=password],select,textarea{width:100%;font-size:16px;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+textarea{min-height:76px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 18px;border-radius:9px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:700;display:inline-flex;align-items:center}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:light-dark(#fff,#0d1220)}
+.btn:disabled{opacity:.5;cursor:default}
+.link{background:none;border:0;padding:0;min-height:44px;color:var(--accent);cursor:pointer;font-weight:700}
+.hint{font-size:13px;color:var(--mute);margin:12px 0 0}
+kbd{font:13px/1 ui-monospace,monospace;border:1px solid var(--line);border-radius:4px;padding:2px 5px}
+
+.authwrap{max-width:420px;margin:24px auto 64px;padding:0 16px}
+.authwrap .form{position:static}
+.msg{font-size:15px;margin:12px 0 0;min-height:1.5em}
+
+.drop{display:grid;place-items:center;min-height:96px;border:1.5px dashed var(--line);border-radius:9px;background:var(--bg);color:var(--mute);font-size:14px;text-align:center;padding:8px;margin-bottom:8px;cursor:pointer}
+.drop:focus-visible,.drop.over{border-color:var(--accent);color:var(--accent)}
+.drop img{max-width:100%;max-height:180px;border-radius:6px;display:block}
+
+.tools{display:grid;gap:12px;margin-bottom:16px}
+.search{font-size:18px!important;min-height:52px!important}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:500}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.chip b{font-weight:700;opacity:.7}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--c)}
+.sel{display:flex;gap:10px;flex-wrap:wrap}
+.sel select{width:auto;min-width:170px}
+.count{font-size:14px;color:var(--mute);margin:0 0 10px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 12px;display:flex;flex-direction:column;gap:8px}
+.card.hit{box-shadow:0 0 0 2px var(--accent)}
+.pic{padding:0;border:0;background:none;cursor:zoom-in;display:block;margin:-4px -4px 2px;border-radius:10px;overflow:hidden}
+.pic img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--line)}
+.head{display:flex;gap:10px;align-items:start;justify-content:space-between}
+.name{font-family:Cinzel,Georgia,serif;font-size:19px;font-weight:700;line-height:1.15;overflow-wrap:anywhere}
+.name.unk{font-family:inherit;font-style:italic;font-weight:500;color:var(--mute)}
+.rolle{font-size:14px;font-weight:700;color:var(--mute);margin-top:2px}
+.seal{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;white-space:nowrap;color:var(--c);border:1.5px solid var(--c);border-radius:999px;padding:2px 9px}
+.merk{font-weight:700;overflow-wrap:anywhere}
+.meta{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 12px}
+.notiz{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.tag{font-size:13px;font-weight:700;white-space:nowrap}
+.tag.freund{color:light-dark(#1a6b3c,#6fd39b)}.tag.vorsicht{color:light-dark(#a4161a,#ff8a8a)}
+.warn{font-size:13px;color:light-dark(#8a5a00,#ffcf6b)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px;border-top:1px solid var(--line)}
+.a{min-height:40px;padding:0 12px;border:0;background:none;border-radius:8px;cursor:pointer;font-size:14px;font-weight:700;color:var(--accent)}
+.a:hover{background:light-dark(#eef2fa,#222a3d)}
+.a.del{color:var(--mute);margin-left:auto}.a.del.arm{color:#fff;background:#a4161a}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:40px 24px;text-align:center;color:var(--mute)}
+.empty strong{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+.backup{margin-top:28px;font-size:15px}
+.backup summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-items:center}
+.backup textarea{min-height:120px;font:13px/1.4 ui-monospace,monospace;margin:8px 0}
+.zoom{position:fixed;inset:0;background:rgba(5,7,12,.86);display:grid;place-items:center;padding:24px;z-index:50;cursor:zoom-out}
+.zoom img{max-width:100%;max-height:100%;border-radius:10px}
+#loading{max-width:420px;margin:24px auto}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Ash und Law Sinclairs Notizbuch</h1>
+    <p>Wen haben wir getroffen – und woran erkennen wir sie wieder?</p>
+  </div>
+  <div class="who"><span class="status" id="status"></span><button class="btn" id="logout" type="button" hidden>Abmelden</button></div>
+</header>
+
+<div class="empty" id="loading">Wird geladen …</div>
+
+<section class="authwrap" id="auth" hidden>
+  <form class="form" id="loginForm">
+    <h2>Anmelden</h2>
+    <label class="f"><span>E-Mail</span><input type="email" id="lEmail" autocomplete="username" required></label>
+    <label class="f"><span>Passwort</span><input type="password" id="lPw" autocomplete="current-password" required></label>
+    <div class="btns"><button class="btn pri" type="submit">Anmelden</button><button class="link" type="button" id="forgot">Passwort vergessen?</button></div>
+    <p class="msg" id="authMsg"></p>
+  </form>
+  <form class="form" id="pwForm" hidden>
+    <h2>Passwort festlegen</h2>
+    <p>Wähl ein Passwort für euer Notizbuch, mindestens 8 Zeichen.</p>
+    <label class="f"><span>Neues Passwort</span><input type="password" id="pw1" autocomplete="new-password" required></label>
+    <label class="f"><span>Nochmal eingeben</span><input type="password" id="pw2" autocomplete="new-password" required></label>
+    <button class="btn pri" type="submit">Speichern und loslegen</button>
+    <p class="msg" id="pwMsg"></p>
+  </form>
+</section>
+
+<div class="wrap" id="app" hidden>
+<form class="form" id="form" autocomplete="off">
+  <h2 id="formTitle">Neue Begegnung</h2>
+  <label class="f"><span>Name <small>– leer lassen, wenn du ihn noch nicht kennst</small></span><input type="text" id="fName" placeholder="z. B. Elsie Hartmann"></label>
+  <div class="row2">
+    <label class="f"><span>Haus</span><select id="fHaus"></select></label>
+    <label class="f"><span>Verhältnis</span><select id="fBez"><option value="neutral">Neutral</option><option value="freund">Freund</option><option value="vorsicht">Vorsicht</option></select></label>
+  </div>
+  <label class="f"><span>Rolle <small>– Vorschlag wählen oder eigene eintippen</small></span><input type="text" id="fRolle" list="rollen" placeholder="Student, Professor, Auror …"><datalist id="rollen"></datalist></label>
+  <label class="f"><span>Woran erkenne ich sie? <small>Aussehen, Stimme, Eigenart</small></span><input type="text" id="fMerk" placeholder="rote Haare, tiefe Stimme, lacht laut"></label>
+  <label class="f"><span>Wo getroffen</span><input type="text" id="fOrt" placeholder="Bibliothek, Zaubertränke-Kurs …"></label>
+  <label class="f"><span>Notizen</span><textarea id="fNotiz" placeholder="Was ist passiert? Was hat sie erzählt?"></textarea></label>
+  <div class="f"><span>Bild <small>– Screenshot einfügen, reinziehen oder Datei wählen</small></span>
+    <div class="drop" id="drop" tabindex="0"><img id="bildPrev" alt="" hidden><span id="bildTxt">Hier klicken und Strg+V drücken</span></div>
+    <div class="btns"><label class="btn" for="bildFile">Datei wählen</label><input type="file" id="bildFile" accept="image/*" hidden><button class="btn" type="button" id="bildDel" hidden>Bild entfernen</button></div>
+  </div>
+  <label class="f"><span>Wer kennt den Namen im Spiel?</span><select id="fKennt"><option value="beide">Ash und Law</option><option value="ash">Nur Ash</option><option value="law">Nur Law</option><option value="keiner">Noch keiner</option></select></label>
+  <div class="btns">
+    <button class="btn pri" id="save" type="submit" disabled>Eintragen</button>
+    <button class="btn" id="cancel" type="button" hidden>Abbrechen</button>
+  </div>
+  <p class="hint"><kbd>Strg</kbd>+<kbd>Enter</kbd> speichert · <kbd>/</kbd> springt zur Suche · <kbd>N</kbd> neuer Eintrag</p>
+</form>
+
+<main>
+  <div class="tools">
+    <input type="search" class="search" id="q" placeholder="Suchen: Name, Rolle, Aussehen, Ort, Notiz …" aria-label="Suchen">
+    <div class="chips" id="chips"></div>
+    <div class="sel">
+      <select id="fltBez" aria-label="Verhältnis filtern"><option value="">Alle Verhältnisse</option><option value="freund">Nur Freunde</option><option value="neutral">Nur Neutrale</option><option value="vorsicht">Nur Vorsicht</option></select>
+      <select id="fltRolle" aria-label="Rolle filtern"><option value="">Alle Rollen</option></select>
+      <select id="sort" aria-label="Sortierung"><option value="gesehen">Zuletzt gesehen</option><option value="name">Name A–Z</option><option value="anzahl">Am häufigsten getroffen</option><option value="erstellt">Neueste Einträge</option></select>
+    </div>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="list" id="list"></div>
+  <details class="backup">
+    <summary>Sicherung: Einträge kopieren oder einfügen</summary>
+    <p>Kopier alle Einträge als Text, um eine Sicherung zu haben, oder füg den Sicherungstext aus dem alten Notizbuch ein, um Einträge zu übernehmen. Bilder werden dabei nicht übertragen.</p>
+    <div class="btns"><button class="btn" id="copy" type="button">Alles kopieren</button><button class="btn" id="imp" type="button">Eingefügtes übernehmen</button></div>
+    <textarea id="impTxt" placeholder="Sicherungstext hier einfügen …" aria-label="Sicherungstext"></textarea>
+    <p class="hint" id="impMsg"></p>
+  </details>
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+{
+const SB_URL="https://kezfubmrakpdeffonoew.supabase.co";
+const SB_KEY="sb_publishable_j26pli5SfdQb2lHmtJywSg_YNQDWbHO";
+
+const HAUS={gryffindor:["Gryffindor","var(--gry)"],hufflepuff:["Hufflepuff","var(--huf)"],ravenclaw:["Ravenclaw","var(--rav)"],slytherin:["Slytherin","var(--sly)"],lehrkraft:["Lehrkraft / Personal","var(--leh)"],unbekannt:["Haus unbekannt","var(--unb)"]};
+const BEZ={freund:"Freund",neutral:"Neutral",vorsicht:"Vorsicht"};
+const KENNT={beide:"",ash:"Nur Ash kennt den Namen im Spiel",law:"Nur Law kennt den Namen im Spiel",keiner:"Den Namen hat noch keiner im Spiel gehört"};
+const kennt=p=>(p&&p.kennt in KENNT)?p.kennt:"beide";
+const ROLLEN=["Student","Professor","Auror","Personal","Besucher"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const parseDay=s=>{const [y,m,d]=String(s||"").split("-").map(Number);return y?new Date(y,m-1,d):null};
+const rel=s=>{const d=parseDay(s);if(!d)return"";const n=Math.round((parseDay(today())-d)/864e5);if(n<=0)return"heute";if(n===1)return"gestern";if(n<7)return"vor "+n+" Tagen";return d.toLocaleDateString("de-DE",{day:"numeric",month:"short"})};
+const setStatus=t=>{$("status").textContent=t};
+
+const hashType=new URLSearchParams(location.hash.slice(1)).get("type");
+let needPw=hashType==="invite"||hashType==="recovery";
+const sb=supabase.createClient(SB_URL,SB_KEY);
+
+let items={},editId=null,houseF="",lastSaved=null,pend=null,bildWeg=false,busy=false,user=null,started=false,chan=null;
+const urls={};
+let ui={};try{ui=JSON.parse(localStorage.getItem("rp-nb-ui")||"{}")}catch(e){}
+houseF=ui.h||"";$("sort").value=ui.s||"gesehen";$("fltBez").value=ui.b||"";
+const keepUi=()=>{try{localStorage.setItem("rp-nb-ui",JSON.stringify({h:houseF,s:$("sort").value,b:$("fltBez").value}))}catch(e){}};
+$("fHaus").innerHTML=Object.entries(HAUS).map(([k,[n]])=>`<option value="${k}">${n}</option>`).join("");
+$("fHaus").value="unbekannt";
+
+/* ---- Anmeldung ---- */
+function show(v){
+  $("loading").hidden=true;$("auth").hidden=v==="app";$("app").hidden=v!=="app";
+  $("loginForm").hidden=v!=="login";$("pwForm").hidden=v!=="pw";$("logout").hidden=v!=="app";
+}
+function route(){
+  if(!user){show("login");setStatus("");return}
+  if(needPw){show("pw");setStatus(user.email||"");return}
+  show("app");setStatus("Angemeldet als "+(user.email||""));start();
+}
+sb.auth.onAuthStateChange((ev,session)=>{
+  if(ev==="PASSWORD_RECOVERY")needPw=true;
+  user=session?session.user:null;
+  setTimeout(route,0);
+});
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();$("authMsg").textContent="Anmelden …";
+  const {error}=await sb.auth.signInWithPassword({email:$("lEmail").value.trim(),password:$("lPw").value});
+  $("authMsg").textContent=error?"Anmeldung fehlgeschlagen: E-Mail oder Passwort stimmt nicht.":"";
+});
+$("forgot").addEventListener("click",async()=>{
+  const email=$("lEmail").value.trim();
+  if(!email){$("authMsg").textContent="Gib zuerst oben deine E-Mail ein.";$("lEmail").focus();return}
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+  $("authMsg").textContent=error?"Das hat nicht geklappt. Versuch es in ein paar Minuten nochmal.":"Falls die Adresse eingeladen ist, kommt gleich eine Mail zum Zurücksetzen.";
+});
+$("pwForm").addEventListener("submit",async e=>{
+  e.preventDefault();const a=$("pw1").value,b=$("pw2").value;
+  if(a.length<8){$("pwMsg").textContent="Mindestens 8 Zeichen, bitte.";return}
+  if(a!==b){$("pwMsg").textContent="Die beiden Passwörter sind nicht gleich.";return}
+  $("pwMsg").textContent="Wird gespeichert …";
+  const {error}=await sb.auth.updateUser({password:a});
+  if(error){$("pwMsg").textContent="Das hat nicht geklappt: "+error.message;return}
+  needPw=false;history.replaceState(null,"",location.pathname);route();
+});
+$("logout").addEventListener("click",async()=>{
+  if(chan)sb.removeChannel(chan);chan=null;started=false;items={};
+  await sb.auth.signOut();
+});
+
+/* ---- Daten ---- */
+async function start(){
+  if(started)return;started=true;$("save").disabled=true;
+  $("list").innerHTML=`<div class="empty">Einträge werden geladen …</div>`;
+  const {data,error}=await sb.from("personen").select("*");
+  if(error){setStatus("Laden fehlgeschlagen – bitte Seite neu laden");started=false;return}
+  items={};for(const r of data)items[r.id]=r;
+  $("save").disabled=false;render();
+  chan=sb.channel("personen-live").on("postgres_changes",{event:"*",schema:"public",table:"personen"},p=>{
+    if(p.eventType==="DELETE"){if(p.old&&p.old.id)delete items[p.old.id]}else if(p.new&&p.new.id)items[p.new.id]=p.new;
+    render();
+  }).subscribe();
+}
+async function save(id,obj){
+  if(!id){
+    const {data,error}=await sb.from("personen").insert(obj).select().single();
+    if(error){setStatus("Speichern fehlgeschlagen – bitte nochmal versuchen");return null}
+    items[data.id]=data;render();return data.id;
+  }
+  items[id]={...items[id],...obj};render();
+  const {error}=await sb.from("personen").update(obj).eq("id",id);
+  if(error)setStatus("Speichern fehlgeschlagen – bitte nochmal versuchen");
+  return id;
+}
+async function remove(id){
+  const p=items[id];delete items[id];render();
+  const {error}=await sb.from("personen").delete().eq("id",id);
+  if(error){setStatus("Löschen fehlgeschlagen");return}
+  if(p&&p.bild)sb.storage.from("bilder").remove([p.bild]);
+}
+
+/* ---- Bild ---- */
+function showBild(src){const i=$("bildPrev");if(src){i.src=src;i.hidden=false;$("bildTxt").hidden=true;$("bildDel").hidden=false}else{i.removeAttribute("src");i.hidden=true;$("bildTxt").hidden=false;$("bildDel").hidden=true}}
+function clearBild(){pend=null;bildWeg=false;$("bildTxt").textContent="Hier klicken und Strg+V drücken";showBild("")}
+async function shrink(file){
+  const bmp=await createImageBitmap(file),s=Math.min(1,800/Math.max(bmp.width,bmp.height));
+  const c=document.createElement("canvas");c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);
+  c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+  let b=await new Promise(r=>c.toBlob(r,"image/webp",.8));
+  if(!b||b.type!=="image/webp")b=await new Promise(r=>c.toBlob(r,"image/jpeg",.82));
+  return b;
+}
+async function takeFile(f){
+  if(!f||!f.type.startsWith("image/"))return;
+  try{pend=await shrink(f);bildWeg=false;showBild(URL.createObjectURL(pend))}catch(e){$("bildTxt").textContent="Dieses Bild konnte nicht gelesen werden."}
+}
+$("bildFile").addEventListener("change",e=>{takeFile(e.target.files[0]);e.target.value=""});
+$("form").addEventListener("paste",e=>{const f=[...((e.clipboardData&&e.clipboardData.files)||[])].find(x=>x.type.startsWith("image/"));if(f){e.preventDefault();takeFile(f)}});
+const drop=$("drop");
+drop.addEventListener("dragover",e=>{e.preventDefault();drop.classList.add("over")});
+drop.addEventListener("dragleave",()=>drop.classList.remove("over"));
+drop.addEventListener("drop",e=>{e.preventDefault();drop.classList.remove("over");takeFile(e.dataTransfer.files[0])});
+drop.addEventListener("click",()=>drop.focus());
+$("bildDel").addEventListener("click",()=>{pend=null;bildWeg=true;$("bildTxt").textContent="Hier klicken und Strg+V drücken";showBild("")});
+async function loadImgs(){
+  const need=[...new Set([...document.querySelectorAll("img[data-path]")].map(i=>i.dataset.path).filter(p=>!urls[p]))];
+  if(need.length){const {data}=await sb.storage.from("bilder").createSignedUrls(need,6*3600);for(const d of data||[])if(d.signedUrl&&d.path)urls[d.path]=d.signedUrl}
+  for(const i of document.querySelectorAll("img[data-path]")){const u=urls[i.dataset.path];if(u&&i.getAttribute("src")!==u)i.src=u}
+}
+
+/* ---- Formular ---- */
+const F={name:$("fName"),haus:$("fHaus"),bez:$("fBez"),rolle:$("fRolle"),merk:$("fMerk"),ort:$("fOrt"),notiz:$("fNotiz"),kennt:$("fKennt")};
+function resetForm(){editId=null;F.name.value=F.merk.value=F.ort.value=F.notiz.value=F.rolle.value="";F.haus.value="unbekannt";F.bez.value="neutral";F.kennt.value="beide";clearBild();$("formTitle").textContent="Neue Begegnung";$("save").textContent="Eintragen";$("cancel").hidden=true}
+function fillForm(id){
+  const p=items[id];if(!p)return;editId=id;
+  F.name.value=p.name||"";F.haus.value=HAUS[p.haus]?p.haus:"unbekannt";F.bez.value=BEZ[p.bez]?p.bez:"neutral";F.rolle.value=p.rolle||"";F.merk.value=p.merk||"";F.ort.value=p.ort||"";F.notiz.value=p.notiz||"";F.kennt.value=kennt(p);
+  clearBild();if(p.bild){if(urls[p.bild])showBild(urls[p.bild]);else{$("bildTxt").textContent="Bild gespeichert";$("bildDel").hidden=false}}
+  $("formTitle").textContent="Eintrag bearbeiten";$("save").textContent="Änderungen speichern";$("cancel").hidden=false;F.name.focus();window.scrollTo({top:0,behavior:"smooth"});
+}
+$("form").addEventListener("submit",async e=>{
+  e.preventDefault();if(busy||!started)return;
+  const name=F.name.value.trim(),merk=F.merk.value.trim();
+  if(!name&&!merk){F.name.focus();F.name.placeholder="Name oder Merkmal eintragen";return}
+  const old=editId?items[editId]:null;
+  busy=true;$("save").disabled=true;
+  let bild=old?old.bild||null:null;
+  if(pend||bildWeg){
+    if(pend){
+      $("save").textContent="Bild wird hochgeladen …";
+      const path=crypto.randomUUID()+(pend.type==="image/webp"?".webp":".jpg");
+      const {error}=await sb.storage.from("bilder").upload(path,pend,{contentType:pend.type});
+      if(error)setStatus("Bild konnte nicht hochgeladen werden");else bild=path;
+    }else bild=null;
+    if(old&&old.bild&&old.bild!==bild)sb.storage.from("bilder").remove([old.bild]);
+  }
+  const obj={name,rolle:F.rolle.value.trim(),haus:F.haus.value,bez:F.bez.value,merk,ort:F.ort.value.trim(),notiz:F.notiz.value.trim(),kennt:F.kennt.value,bild};
+  if(!old){obj.gesehen=today();obj.anzahl=1}
+  const id=await save(editId,obj);
+  busy=false;$("save").disabled=false;
+  if(id){lastSaved=id;resetForm()}else $("save").textContent=old?"Änderungen speichern":"Eintragen";
+  F.name.focus();
+});
+$("cancel").addEventListener("click",resetForm);
+$("form").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();$("form").requestSubmit()}});
+
+/* ---- Liste ---- */
+function filtered(){
+  const q=$("q").value.trim().toLowerCase(),b=$("fltBez").value,rf=$("fltRolle").value.toLowerCase(),s=$("sort").value;
+  let arr=Object.values(items);
+  if(houseF)arr=arr.filter(p=>(HAUS[p.haus]?p.haus:"unbekannt")===houseF);
+  if(b)arr=arr.filter(p=>p.bez===b);
+  if(rf)arr=arr.filter(p=>String(p.rolle||"").trim().toLowerCase()===rf);
+  if(q){const words=q.split(/\s+/);arr=arr.filter(p=>{const hay=[p.name,p.rolle,p.merk,p.ort,p.notiz,(HAUS[p.haus]||HAUS.unbekannt)[0],BEZ[p.bez]].join(" ").toLowerCase();return words.every(w=>hay.includes(w))})}
+  const nm=p=>(p.name||"~"+(p.merk||"")).toLowerCase();
+  arr.sort(s==="name"?(a,c)=>nm(a).localeCompare(nm(c),"de"):s==="anzahl"?(a,c)=>(c.anzahl||0)-(a.anzahl||0):s==="erstellt"?(a,c)=>String(c.erstellt||"").localeCompare(String(a.erstellt||"")):(a,c)=>String(c.gesehen||"").localeCompare(String(a.gesehen||""))||String(c.erstellt||"").localeCompare(String(a.erstellt||"")));
+  return arr;
+}
+function chips(){
+  const all=Object.values(items),cnt=k=>all.filter(p=>(HAUS[p.haus]?p.haus:"unbekannt")===k).length;
+  $("chips").innerHTML=`<button class="chip" data-h="" aria-pressed="${!houseF}">Alle <b>${all.length}</b></button>`+
+    Object.entries(HAUS).map(([k,[n,c]])=>`<button class="chip" data-h="${k}" aria-pressed="${houseF===k}"><span class="dot" style="--c:${c}"></span>${n.split(" /")[0]} <b>${cnt(k)}</b></button>`).join("");
+}
+function rollen(){
+  const seen=new Map();for(const r of [...ROLLEN,...Object.values(items).map(p=>p.rolle)]){const t=String(r||"").trim();if(t&&!seen.has(t.toLowerCase()))seen.set(t.toLowerCase(),t)}
+  const list=[...seen.values()];
+  const dl=list.map(r=>`<option value="${esc(r)}"></option>`).join("");if($("rollen").innerHTML!==dl)$("rollen").innerHTML=dl;
+  const f=$("fltRolle"),cur=f.value,h=`<option value="">Alle Rollen</option>`+list.map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join("");
+  if(f.innerHTML!==h){f.innerHTML=h;f.value=list.includes(cur)?cur:""}
+}
+function card(p){
+  const [hn,hc]=HAUS[p.haus]||HAUS.unbekannt,k=kennt(p);
+  const nm=p.name?`<div class="name">${esc(p.name)}</div>`:`<div class="name unk">Name unbekannt</div>`;
+  return `<article class="card${p.id===lastSaved?" hit":""}" data-id="${esc(p.id)}">
+    ${p.bild?`<button class="pic" data-act="zoom" aria-label="Bild vergrößern"><img data-path="${esc(p.bild)}" alt="" loading="lazy"></button>`:""}
+    <div class="head"><div>${nm}${p.rolle?`<div class="rolle">${esc(p.rolle)}</div>`:""}</div><span class="seal" style="--c:${hc}"><span class="dot" style="--c:${hc}"></span>${hn}</span></div>
+    ${p.merk?`<div class="merk">${esc(p.merk)}</div>`:""}
+    ${p.name&&k!=="beide"?`<div class="warn">${KENNT[k]}</div>`:""}
+    ${p.notiz?`<div class="notiz">${esc(p.notiz)}</div>`:""}
+    <div class="meta">${p.bez&&p.bez!=="neutral"?`<span class="tag ${esc(p.bez)}">${BEZ[p.bez]||""}</span>`:""}${p.ort?`<span>${esc(p.ort)}</span>`:""}<span>zuletzt ${rel(p.gesehen)}</span><span>${p.anzahl||1}× getroffen</span></div>
+    <div class="acts"><button class="a" data-act="seen">Heute gesehen</button><button class="a" data-act="edit">Bearbeiten</button><button class="a del" data-act="del">Löschen</button></div>
+  </article>`;
+}
+function render(){
+  chips();rollen();
+  const arr=filtered(),total=Object.keys(items).length;
+  $("count").textContent=total?(arr.length===total?total+" Personen im Notizbuch":arr.length+" von "+total+" Personen"):"";
+  if(!total){$("list").innerHTML=`<div class="empty"><strong>Noch niemand eingetragen</strong>Trag links die erste Begegnung ein. Ein Merkmal wie „tiefe Stimme, rote Haare“ reicht, falls du den Namen noch nicht kennst.</div>`;return}
+  $("list").innerHTML=arr.length?arr.map(card).join(""):`<div class="empty"><strong>Niemand gefunden</strong>Versuch ein anderes Wort oder setz die Filter zurück.</div>`;
+  loadImgs();
+}
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;houseF=b.dataset.h;keepUi();render()});
+["q","fltBez","fltRolle","sort"].forEach(id=>$(id).addEventListener("input",()=>{keepUi();render()}));
+$("list").addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const id=b.closest(".card").dataset.id,p=items[id];if(!p)return;
+  const act=b.dataset.act;
+  if(act==="edit")fillForm(id);
+  if(act==="zoom"&&urls[p.bild]){const z=document.createElement("div");z.className="zoom";const im=document.createElement("img");im.src=urls[p.bild];im.alt="";z.append(im);z.addEventListener("click",()=>z.remove());document.body.append(z)}
+  if(act==="seen"){lastSaved=id;save(id,{gesehen:today(),anzahl:(p.anzahl||1)+(p.gesehen===today()?0:1)})}
+  if(act==="del"){
+    if(b.classList.contains("arm")){if(editId===id)resetForm();remove(id)}
+    else{b.classList.add("arm");b.textContent="Wirklich löschen?";setTimeout(()=>{b.classList.remove("arm");b.textContent="Löschen"},3000)}
+  }
+});
+
+/* ---- Tastatur ---- */
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){const z=document.querySelector(".zoom");if(z){z.remove();return}}
+  if($("app").hidden)return;
+  const t=e.target,typing=t.matches&&t.matches("input,textarea,select");
+  if(e.key==="Escape"&&t===$("q")){$("q").value="";render();return}
+  if(typing||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==="/"){e.preventDefault();$("q").focus()}
+  if(e.key==="n"||e.key==="N"){e.preventDefault();resetForm();F.name.focus()}
+});
+
+/* ---- Sicherung ---- */
+$("copy").addEventListener("click",async()=>{
+  const txt=JSON.stringify(Object.values(items).map(({id,bild,erstellt_von,...rest})=>rest));
+  try{await navigator.clipboard.writeText(txt);$("impMsg").textContent="Kopiert: "+Object.keys(items).length+" Einträge."}
+  catch(e){$("impTxt").value=txt;$("impTxt").select();$("impMsg").textContent="Kopieren blockiert – der Text steht jetzt im Feld, markiert zum Kopieren."}
+});
+$("imp").addEventListener("click",async()=>{
+  if(!started)return;let arr;
+  try{arr=JSON.parse($("impTxt").value)}catch(e){arr=null}
+  if(!Array.isArray(arr)){$("impMsg").textContent="Das sieht nicht wie ein Sicherungstext aus.";return}
+  const rows=[];
+  for(const r of arr){
+    if(!r||typeof r!=="object")continue;
+    const name=String(r.name||"").slice(0,120),merk=String(r.merk||"").slice(0,300);
+    if(!name&&!merk)continue;
+    if(Object.values(items).some(p=>p.name===name&&p.merk===merk)||rows.some(p=>p.name===name&&p.merk===merk))continue;
+    rows.push({name,merk,rolle:String(r.rolle||"").slice(0,60),haus:HAUS[r.haus]?r.haus:"unbekannt",bez:BEZ[r.bez]?r.bez:"neutral",ort:String(r.ort||"").slice(0,200),notiz:String(r.notiz||"").slice(0,4000),kennt:kennt(r),gesehen:/^\d{4}-\d{2}-\d{2}$/.test(r.gesehen)?r.gesehen:today(),anzahl:Math.max(1,Math.floor(Number(r.anzahl))||1)});
+  }
+  if(!rows.length){$("impMsg").textContent="Keine neuen Einträge gefunden.";return}
+  $("impMsg").textContent="Wird übernommen …";
+  const {data,error}=await sb.from("personen").insert(rows).select();
+  if(error){$("impMsg").textContent="Übernehmen fehlgeschlagen: "+error.message;return}
+  for(const r of data)items[r.id]=r;
+  $("impTxt").value="";$("impMsg").textContent=data.length+" neue Einträge übernommen.";render();
+});
+}
+</script>
+</body>
+</html>
