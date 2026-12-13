@@ -49,6 +49,8 @@ kbd{font:13px/1 ui-monospace,monospace;border:1px solid var(--line);border-radiu
 .drop{display:grid;place-items:center;min-height:96px;border:1.5px dashed var(--line);border-radius:9px;background:var(--bg);color:var(--mute);font-size:14px;text-align:center;padding:8px;margin-bottom:8px;cursor:pointer}
 .drop:focus-visible,.drop.over{border-color:var(--accent);color:var(--accent)}
 .drop img{max-width:100%;max-height:180px;border-radius:6px;display:block}
+.pw{position:relative;display:inline-block;max-width:100%}.pw img{cursor:crosshair}
+.mark{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #1f4e9c,0 2px 6px rgba(0,0,0,.4);pointer-events:none}
 
 .tools{display:grid;gap:12px;margin-bottom:16px}
 .search{font-size:18px!important;min-height:52px!important}
@@ -132,8 +134,9 @@ kbd{font:13px/1 ui-monospace,monospace;border:1px solid var(--line);border-radiu
   <label class="f"><span>Wo getroffen</span><input type="text" id="fOrt" placeholder="Bibliothek, Zaubertränke-Kurs …"></label>
   <label class="f"><span>Notizen</span><textarea id="fNotiz" placeholder="Was ist passiert? Was hat sie erzählt?"></textarea></label>
   <div class="f"><span>Bild <small>– Screenshot einfügen, reinziehen oder Datei wählen</small></span>
-    <div class="drop" id="drop" tabindex="0"><img id="bildPrev" alt="" hidden><span id="bildTxt">Hier klicken und Strg+V drücken</span></div>
+    <div class="drop" id="drop" tabindex="0"><span class="pw" id="pw" hidden><img id="bildPrev" alt=""><i class="mark" id="mark" hidden></i></span><span id="bildTxt">Hier klicken und Strg+V drücken</span></div>
     <div class="btns"><label class="btn" for="bildFile">Datei wählen</label><input type="file" id="bildFile" accept="image/*" hidden><button class="btn" type="button" id="bildDel" hidden>Bild entfernen</button></div>
+    <p class="hint" id="fokHint" hidden>Klick im Bild auf das Gesicht – daran richtet sich die Vorschau aus.</p>
   </div>
   <label class="f"><span>Wer kennt den Namen im Spiel?</span><select id="fKennt"><option value="beide">Ash und Law</option><option value="ash">Nur Ash</option><option value="law">Nur Law</option><option value="keiner">Noch keiner</option></select></label>
   <div class="btns">
@@ -187,7 +190,8 @@ const hashType=new URLSearchParams(location.hash.slice(1)).get("type");
 let needPw=hashType==="invite"||hashType==="recovery";
 const sb=supabase.createClient(SB_URL,SB_KEY);
 
-let items={},editId=null,houseF="",lastSaved=null,pend=null,bildWeg=false,busy=false,user=null,started=false,chan=null;
+let items={},editId=null,houseF="",lastSaved=null,pend=null,bildWeg=false,busy=false,user=null,started=false,chan=null,fokus=null;
+const FOK=/^\d{1,3}% \d{1,3}%$/;
 const urls={};
 let ui={};try{ui=JSON.parse(localStorage.getItem("rp-nb-ui")||"{}")}catch(e){}
 houseF=ui.h||"";$("sort").value=ui.s||"gesehen";$("fltBez").value=ui.b||"";
@@ -267,8 +271,9 @@ async function remove(id){
 }
 
 /* ---- Bild ---- */
-function showBild(src){const i=$("bildPrev");if(src){i.src=src;i.hidden=false;$("bildTxt").hidden=true;$("bildDel").hidden=false}else{i.removeAttribute("src");i.hidden=true;$("bildTxt").hidden=false;$("bildDel").hidden=true}}
-function clearBild(){pend=null;bildWeg=false;$("bildTxt").textContent="Hier klicken und Strg+V drücken";showBild("")}
+function showBild(src){const i=$("bildPrev");if(src){i.src=src;$("pw").hidden=false;$("bildTxt").hidden=true;$("bildDel").hidden=false}else{i.removeAttribute("src");$("pw").hidden=true;$("bildTxt").hidden=false;$("bildDel").hidden=true}setMark()}
+function setMark(){const m=$("mark"),ok=FOK.test(fokus||"");m.hidden=!ok;$("fokHint").hidden=$("pw").hidden;if(ok){const [x,y]=fokus.split(" ");m.style.left=x;m.style.top=y}}
+function clearBild(){pend=null;bildWeg=false;fokus=null;$("bildTxt").textContent="Hier klicken und Strg+V drücken";showBild("")}
 async function shrink(file){
   const bmp=await createImageBitmap(file),s=Math.min(1,800/Math.max(bmp.width,bmp.height));
   const c=document.createElement("canvas");c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);
@@ -279,16 +284,17 @@ async function shrink(file){
 }
 async function takeFile(f){
   if(!f||!f.type.startsWith("image/"))return;
-  try{pend=await shrink(f);bildWeg=false;showBild(URL.createObjectURL(pend))}catch(e){$("bildTxt").textContent="Dieses Bild konnte nicht gelesen werden."}
+  try{pend=await shrink(f);bildWeg=false;fokus=null;showBild(URL.createObjectURL(pend))}catch(e){$("bildTxt").textContent="Dieses Bild konnte nicht gelesen werden."}
 }
 $("bildFile").addEventListener("change",e=>{takeFile(e.target.files[0]);e.target.value=""});
 $("form").addEventListener("paste",e=>{const f=[...((e.clipboardData&&e.clipboardData.files)||[])].find(x=>x.type.startsWith("image/"));if(f){e.preventDefault();takeFile(f)}});
+$("bildPrev").addEventListener("click",e=>{const r=e.target.getBoundingClientRect(),c=v=>Math.min(100,Math.max(0,Math.round(v)));fokus=c((e.clientX-r.left)/r.width*100)+"% "+c((e.clientY-r.top)/r.height*100)+"%";setMark()});
 const drop=$("drop");
 drop.addEventListener("dragover",e=>{e.preventDefault();drop.classList.add("over")});
 drop.addEventListener("dragleave",()=>drop.classList.remove("over"));
 drop.addEventListener("drop",e=>{e.preventDefault();drop.classList.remove("over");takeFile(e.dataTransfer.files[0])});
 drop.addEventListener("click",()=>drop.focus());
-$("bildDel").addEventListener("click",()=>{pend=null;bildWeg=true;$("bildTxt").textContent="Hier klicken und Strg+V drücken";showBild("")});
+$("bildDel").addEventListener("click",()=>{pend=null;bildWeg=true;fokus=null;$("bildTxt").textContent="Hier klicken und Strg+V drücken";showBild("")});
 async function loadImgs(){
   const need=[...new Set([...document.querySelectorAll("img[data-path]")].map(i=>i.dataset.path).filter(p=>!urls[p]))];
   if(need.length){const {data}=await sb.storage.from("bilder").createSignedUrls(need,6*3600);for(const d of data||[])if(d.signedUrl&&d.path)urls[d.path]=d.signedUrl}
@@ -301,7 +307,7 @@ function resetForm(){editId=null;F.name.value=F.merk.value=F.ort.value=F.notiz.v
 function fillForm(id){
   const p=items[id];if(!p)return;editId=id;
   F.name.value=p.name||"";F.haus.value=HAUS[p.haus]?p.haus:"unbekannt";F.bez.value=BEZ[p.bez]?p.bez:"neutral";F.rolle.value=p.rolle||"";F.merk.value=p.merk||"";F.ort.value=p.ort||"";F.notiz.value=p.notiz||"";F.kennt.value=kennt(p);
-  clearBild();if(p.bild){if(urls[p.bild])showBild(urls[p.bild]);else{$("bildTxt").textContent="Bild gespeichert";$("bildDel").hidden=false}}
+  clearBild();fokus=FOK.test(p.fokus||"")?p.fokus:null;if(p.bild){if(urls[p.bild])showBild(urls[p.bild]);else{$("bildTxt").textContent="Bild gespeichert";$("bildDel").hidden=false}}
   $("formTitle").textContent="Eintrag bearbeiten";$("save").textContent="Änderungen speichern";$("cancel").hidden=false;F.name.focus();window.scrollTo({top:0,behavior:"smooth"});
 }
 $("form").addEventListener("submit",async e=>{
@@ -320,7 +326,7 @@ $("form").addEventListener("submit",async e=>{
     }else bild=null;
     if(old&&old.bild&&old.bild!==bild)sb.storage.from("bilder").remove([old.bild]);
   }
-  const obj={name,rolle:F.rolle.value.trim(),haus:F.haus.value,bez:F.bez.value,merk,ort:F.ort.value.trim(),notiz:F.notiz.value.trim(),kennt:F.kennt.value,bild};
+  const obj={name,rolle:F.rolle.value.trim(),fokus:bild?fokus:null,haus:F.haus.value,bez:F.bez.value,merk,ort:F.ort.value.trim(),notiz:F.notiz.value.trim(),kennt:F.kennt.value,bild};
   if(!old){obj.gesehen=today();obj.anzahl=1}
   const id=await save(editId,obj);
   busy=false;$("save").disabled=false;
@@ -358,7 +364,7 @@ function card(p){
   const [hn,hc]=HAUS[p.haus]||HAUS.unbekannt,k=kennt(p);
   const nm=p.name?`<div class="name">${esc(p.name)}</div>`:`<div class="name unk">Name unbekannt</div>`;
   return `<article class="card${p.id===lastSaved?" hit":""}" data-id="${esc(p.id)}">
-    ${p.bild?`<button class="pic" data-act="zoom" aria-label="Bild vergrößern"><img data-path="${esc(p.bild)}" alt="" loading="lazy"></button>`:""}
+    ${p.bild?`<button class="pic" data-act="zoom" aria-label="Bild vergrößern"><img data-path="${esc(p.bild)}" alt="" loading="lazy" style="object-position:${FOK.test(p.fokus||"")?p.fokus:"center top"}"></button>`:""}
     <div class="head"><div>${nm}${p.rolle?`<div class="rolle">${esc(p.rolle)}</div>`:""}</div><span class="seal" style="--c:${hc}"><span class="dot" style="--c:${hc}"></span>${hn}</span></div>
     ${p.merk?`<div class="merk">${esc(p.merk)}</div>`:""}
     ${p.name&&k!=="beide"?`<div class="warn">${KENNT[k]}</div>`:""}
